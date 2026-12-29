@@ -205,15 +205,21 @@
     <div id="toast-content" class="px-5 py-3 rounded-2xl bg-slate-900/95 border-2 border-amber-400 text-amber-200 font-bold text-sm sm:text-base shadow-2xl"></div>
   </div>
 
-  <!-- Firebase Module + Main Application -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Firebase v10 Compat Scripts + Main Application -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9__E-mDXYTQgPgsxOi525rTmBcqd3CtM",
+      authDomain: "novy-god.firebaseapp.com",
+      projectId: "novy-god",
+      storageBucket: "novy-god.firebasestorage.app",
+      messagingSenderId: "161642904555",
+      appId: "1:161642904555:web:f00d35d8a784097df637ae"
+    };
 
     // =========================================================================
-    // 1. ALL 20 QUIZ QUESTIONS (Parentheticals strictly stripped from options
-    //    and moved into `notes` for the Answer Reveal page!)
+    // 1. ALL 20 QUIZ QUESTIONS
     // =========================================================================
     const QUESTIONS = [
       {
@@ -663,31 +669,22 @@
     const sfx = new SoundFX();
 
     // =========================================================================
-    // 3. FIREBASE & MULTI-TAB LOCAL FALLBACK SYNC ENGINE
+    // 3. FIREBASE COMPAT & MULTI-TAB LOCAL FALLBACK SYNC ENGINE
     // =========================================================================
     const appId = typeof __app_id !== "undefined" ? __app_id : "supersovier-nyq";
     let db = null;
-    let auth = null;
-    let currentUser = null;
     let syncMode = "local"; // "cloud" | "local"
     let bc = null;
 
     async function initSyncEngine() {
       const badge = document.getElementById("sync-badge");
       try {
-        if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          const config = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
-          const fbApp = initializeApp(config);
-          auth = getAuth(fbApp);
-          db = getFirestore(fbApp);
-
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
+        if (window.firebase) {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
           }
+          db = firebase.firestore();
+          window.db = db;
           syncMode = "cloud";
           if (badge) {
             badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync`;
@@ -698,7 +695,6 @@
         console.warn("Firebase unavailable, switching to BroadcastChannel local multi-tab sync:", err);
       }
 
-      // Local Multi-Tab Fallback using BroadcastChannel
       syncMode = "local";
       if (typeof BroadcastChannel !== "undefined") {
         bc = new BroadcastChannel("supersovier_nyq_channel");
@@ -708,7 +704,6 @@
       }
     }
 
-    // Local store for BroadcastChannel fallback
     const localRooms = {};
     function broadcastLocal(type, payload) {
       if (bc) bc.postMessage({ type, payload });
@@ -824,15 +819,14 @@
         this.root = document.getElementById("app-root");
         this.role = null; // "host" | "player" | null
         this.roomCode = null;
-        this.roomState = null; // { phase, qIndex, questionStartTime, code }
-        this.players = {}; // { [playerId]: { id, name, avatar, score, streak, lastGain, answers: { [qIndex]: { choice, timeMs } } } }
+        this.roomState = null;
+        this.players = {};
         this.playerId = "p_" + Math.random().toString(36).slice(2, 9);
         this.selectedAvatar = AVATARS[0];
         this.unsubRoom = null;
         this.unsubPlayers = null;
         this._autoRevealLock = null;
 
-        // Listen for BroadcastChannel messages (local fallback)
         if (bc) {
           bc.onmessage = (ev) => this.handleLocalMessage(ev.data);
         }
@@ -873,12 +867,14 @@
         this.renderLanding();
       }
 
-      // ---- ROOM & PLAYER SYNC HELPERS ----
+      // ---- ROOM & PLAYER SYNC HELPERS (FIREBASE COMPAT) ----
       async writeRoomState(state) {
         this.roomState = state;
-        if (syncMode === "cloud" && db && currentUser) {
-          const ref = doc(db, "artifacts", appId, "public", "data", "rooms", this.roomCode);
-          await setDoc(ref, state);
+        if (syncMode === "cloud" && db) {
+          await db.collection("artifacts").doc(appId)
+            .collection("public").doc("data")
+            .collection("rooms").doc(this.roomCode)
+            .set(state);
         } else {
           localRooms[this.roomCode] = { state, players: this.players };
           broadcastLocal("ROOM_UPDATE", { roomCode: this.roomCode, state });
@@ -888,9 +884,11 @@
 
       async writePlayer(player) {
         this.players[player.id] = player;
-        if (syncMode === "cloud" && db && currentUser) {
-          const ref = doc(db, "artifacts", appId, "public", "data", "players", `${this.roomCode}_${player.id}`);
-          await setDoc(ref, { ...player, roomCode: this.roomCode });
+        if (syncMode === "cloud" && db) {
+          await db.collection("artifacts").doc(appId)
+            .collection("public").doc("data")
+            .collection("players").doc(`${this.roomCode}_${player.id}`)
+            .set({ ...player, roomCode: this.roomCode });
         } else {
           broadcastLocal("PLAYER_UPDATE", { roomCode: this.roomCode, player });
           this.render();
@@ -898,11 +896,15 @@
       }
 
       subscribeToRoom(code) {
+        this.cleanupListeners();
         this.roomCode = code;
-        if (syncMode === "cloud" && db && currentUser) {
-          const roomRef = doc(db, "artifacts", appId, "public", "data", "rooms", code);
-          this.unsubRoom = onSnapshot(roomRef, (snap) => {
-            if (snap.exists()) {
+        if (syncMode === "cloud" && db) {
+          const roomRef = db.collection("artifacts").doc(appId)
+            .collection("public").doc("data")
+            .collection("rooms").doc(code);
+
+          this.unsubRoom = roomRef.onSnapshot((snap) => {
+            if (snap.exists) {
               const prevPhase = this.roomState?.phase;
               this.roomState = snap.data();
               this.onPhaseChanged(prevPhase, this.roomState.phase);
@@ -910,14 +912,15 @@
             }
           }, (err) => console.error("Room snapshot error:", err));
 
-          const playersCol = collection(db, "artifacts", appId, "public", "data", "players");
-          this.unsubPlayers = onSnapshot(playersCol, (snap) => {
+          const playersCol = db.collection("artifacts").doc(appId)
+            .collection("public").doc("data")
+            .collection("players");
+
+          this.unsubPlayers = playersCol.where("roomCode", "==", code).onSnapshot((snap) => {
             const next = {};
             snap.forEach((d) => {
               const data = d.data();
-              if (data.roomCode === code) {
-                next[data.id] = data;
-              }
+              next[data.id] = data;
             });
             const prevCount = Object.keys(this.players).length;
             this.players = next;
@@ -927,7 +930,6 @@
             this.render();
           }, (err) => console.error("Players snapshot error:", err));
         } else {
-          // Local multi-tab sync
           broadcastLocal("REQUEST_STATE", { roomCode: code });
         }
       }
@@ -1058,7 +1060,6 @@
         const qIndex = this.roomState.qIndex;
         const q = QUESTIONS[qIndex];
 
-        // Award flat base score for every correct answer (no speed-bonus countdown)
         for (const p of Object.values(this.players)) {
           const ans = p.answers?.[qIndex];
           if (ans && ans.choice === q.correct) {
@@ -1203,7 +1204,8 @@
           if (phase === "lobby") return this.renderHostLobby();
           if (phase === "question") return this.renderHostQuestion();
           if (phase === "reveal") return this.renderHostReveal();
-          if (phase === "leaderboard" || phase === "podium") return this.renderHostPodium();
+          if (phase === "leaderboard") return this.renderHostLeaderboard();
+          if (phase === "podium") return this.renderHostPodium();
         } else {
           if (!this.roomCode) return this.renderPlayerJoin();
           const phase = this.roomState?.phase || "lobby";
@@ -1318,7 +1320,6 @@
               </h2>
             </div>
 
-            <!-- 4 Kahoot-style Answer Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${q.options.map((opt, idx) => `
                 <div class="opt-${idx} rounded-3xl p-5 sm:p-6 flex items-center gap-4 text-left shadow-xl">
@@ -1346,7 +1347,6 @@
         const maxCount = Math.max(1, ...counts);
         const isLast = qIndex + 1 >= QUESTIONS.length;
 
-        // Gather all non-empty parenthetical notes for this question
         const revealNotes = q.options.map((opt, i) => ({
           letter: LETTERS[i],
           opt,
@@ -1366,14 +1366,12 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-              <!-- Meme Illustration Card -->
               <div class="meme-card rounded-3xl p-6 text-center flex flex-col items-center justify-center">
                 <div class="text-6xl mb-3 animate-float">${q.memeEmoji}</div>
                 <div class="font-display font-bold text-xl text-amber-300 mb-2">${q.memeTitle}</div>
                 <p class="text-sky-100 text-sm font-semibold italic leading-relaxed">"${q.memeCaption}"</p>
               </div>
 
-              <!-- Vote Distribution Bar Chart -->
               <div class="glass-card rounded-3xl p-6 lg:col-span-2 flex flex-col justify-between">
                 <h3 class="font-display font-bold text-xl text-white mb-4">Correct Answer: <span class="text-emerald-300">${LETTERS[q.correct]} — ${q.options[q.correct]}</span></h3>
                 <div class="grid grid-cols-4 gap-3 items-end h-36 mb-2">
@@ -1390,7 +1388,6 @@
               </div>
             </div>
 
-            <!-- Revealed Funny Parenthetical Notes Box -->
             ${(revealNotes.length > 0 || q.extraNote) ? `
               <div class="glass-card rounded-3xl p-5 sm:p-6 border-amber-400/50">
                 <div class="font-display font-bold text-amber-300 text-lg mb-3 flex items-center gap-2">
@@ -1646,27 +1643,7 @@
         `;
       }
     }
-    </script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
-  window.initSyncEngine = async function () {
-    if (!window.firebase) return;
-    const firebaseConfig = {
-      apiKey: "AIzaSyA9__E-mDXYTQgPgsxOi525rTmBcqd3CtM",
-      authDomain: "novy-god.firebaseapp.com",
-      projectId: "novy-god",
-      storageBucket: "novy-god.firebasestorage.app",
-      messagingSenderId: "161642904555",
-      appId: "1:161642904555:web:f00d35d8a784097df637ae"
-    };
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    window.db = firebase.firestore();
-  };
-</script>
-  <script>
+
     // Boot application
     window.app = new QuizApp();
     window.addEventListener("load", async () => {
