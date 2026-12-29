@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SuperSovierNewYearQuiz 🎄🥂</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b1026;
+      --bg-mid: #161b40;
+      --gold: #fbbf24;
+      --ruby: #e11d48;
+      --emerald: #10b981;
+      --frost: #38bdf8;
+      --tangerine: #f97316;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      color: #f8fafc;
+      background: radial-gradient(circle at 50% 0%, #24245c 0%, #111638 45%, #070a1c 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animated Fairy Lights Garland */
+    .garland-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+    .garland-wire {
+      position: absolute;
+      top: -6px;
+      left: -2%;
+      width: 104%;
+      height: 22px;
+      border-bottom: 3px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+    }
+    .light-bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: 8px;
+      position: relative;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .light-bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #334155;
+      border-radius: 2px;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.8); }
+      100% { opacity: 1; transform: scale(1.1); filter: brightness(1.4); }
+    }
+
+    /* Snow Canvas */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; }
+    #confetti-canvas { z-index: 50; }
+
+    /* Festive Card Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Playful Tactile Buttons */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #1e1b4b;
+      box-shadow: 0 6px 0 #b45309, 0 12px 24px rgba(245, 158, 11, 0.35);
+    }
+    .btn-gold:active {
+      box-shadow: 0 2px 0 #b45309;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #0369a1, 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+    .btn-cyan:active {
+      box-shadow: 0 2px 0 #0369a1;
+    }
+
+    /* Kahoot-style Option Colors */
+    .opt-0 { background: #e11d48; box-shadow: 0 6px 0 #9f1239; }
+    .opt-1 { background: #2563eb; box-shadow: 0 6px 0 #1e40af; }
+    .opt-2 { background: #eab308; color: #1e1b4b; box-shadow: 0 6px 0 #a16207; }
+    .opt-3 { background: #10b981; box-shadow: 0 6px 0 #047857; }
+    .opt-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.4); }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatSlow 4.2s ease-in-out 1s infinite; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* Meme Card Style */
+    .meme-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 3px solid #fbbf24;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(251, 191, 36, 0.12);
+    }
+
+    /* Hide scrollbar nicely */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+  <!-- Animated Snow & Confetti Canvases -->
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Fairy Lights Garland -->
+  <div id="garland" class="garland-container">
+    <div class="garland-wire"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="relative z-30 flex items-center justify-between px-4 sm:px-6 pt-8 pb-2">
+    <button onclick="app.goHome()" class="flex items-center gap-2 text-left group">
+      <span class="text-2xl sm:text-3xl group-hover:rotate-12 transition-transform">🎄</span>
+      <span class="font-display font-bold text-lg sm:text-xl tracking-wide bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-300 bg-clip-text text-transparent">
+        SuperSovierNewYearQuiz
+      </span>
+    </button>
+    <div class="flex items-center gap-2">
+      <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 border border-white/20 text-sky-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Connecting...
+      </span>
+      <button id="sound-toggle" onclick="app.toggleSound()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+        <span id="sound-icon">🔊</span>
+        <span class="hidden sm:inline" id="sound-label">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app-root" class="relative z-20 flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-4 py-4 sm:py-6">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Custom Non-Blocking Toast / Message Modal -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-content" class="px-5 py-3 rounded-2xl bg-slate-900/95 border-2 border-amber-400 text-amber-200 font-bold text-sm sm:text-base shadow-2xl"></div>
+  </div>
+
+  <!-- Firebase Module + Main Application -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. ALL 20 QUIZ QUESTIONS (Parentheticals strictly stripped from options
+    //    and moved into `notes` for the Answer Reveal page!)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        category: "History & Calendar",
+        q: "What is the main winter holiday in post-Soviet countries?",
+        options: [
+          "December Christmas",
+          "New Year’s Eve / New Year",
+          "January Christmas",
+          "Hanukkah"
+        ],
+        correct: 1,
+        notes: [
+          "mostly for people who forgot which calendar they’re on",
+          "",
+          "strictly the sequel",
+          ""
+        ],
+        memeEmoji: "🎄🥂",
+        memeTitle: "Dec 31 > Everything Else",
+        memeCaption: "In post-Soviet homes, New Year isn't a holiday — it's the Olympics of Olivier salad."
+      },
+      {
+        id: 2,
+        category: "Folklore & Pop Culture",
+        q: "Who accompanies Ded Moroz as his granddaughter and helper?",
+        options: [
+          "Baba Yaga",
+          "Snegurochka",
+          "Vasilisa the Beautiful",
+          "Morozko"
+        ],
+        correct: 1,
+        notes: [
+          "HR wouldn’t approve the liability waiver",
+          "",
+          "freelance consultant only",
+          "that’s basically his shift-swap cover"
+        ],
+        memeEmoji: "❄️👑",
+        memeTitle: "The Snow Maiden MVP",
+        memeCaption: "Keeping Ded Moroz organized since forever while wearing a flawless blue fur coat."
+      },
+      {
+        id: 3,
+        category: "Food & Table Lore",
+        q: "What is the informal name for the unofficial \"second\" New Year on January 13–14?",
+        options: [
+          "Leftover Salad Day",
+          "Old New Year",
+          "Gregorian Revenge",
+          "Post-Banya Recovery Eve"
+        ],
+        correct: 1,
+        notes: ["", "", "", ""],
+        memeEmoji: "🗓️🥂",
+        memeTitle: "Wait... Another New Year?!",
+        memeCaption: "Because one New Year wasn't enough to finish the champagne and tangerines."
+      },
+      {
+        id: 4,
+        category: "Cinema",
+        q: "What is the quintessential New Year’s Eve film many families rewatch?",
+        options: [
+          "Die Hard",
+          "The Irony of Fate, or Enjoy Your Bath!",
+          "Solaris",
+          "Home Alone"
+        ],
+        correct: 1,
+        notes: [
+          "too much structural damage, not enough herring",
+          "",
+          "great if you want existential dread with your Olivier",
+          ""
+        ],
+        memeEmoji: "📺🛁",
+        memeTitle: "Same Movie, Every Single Year",
+        memeCaption: "If you haven't yelled at the TV over jellied fish, is it even December 31?"
+      },
+      {
+        id: 5,
+        category: "Folklore & Pop Culture",
+        q: "Which coat color is least associated with traditional Ded Moroz?",
+        options: [
+          "Ruby red",
+          "Frost blue",
+          "Snow white",
+          "Green"
+        ],
+        correct: 3,
+        notes: [
+          "classic department-store energy",
+          "peak winter aesthetic",
+          "the minimalist reboot",
+          "representing endless forests of Siberia"
+        ],
+        extraNote: "He famously wears red, blue, and white!",
+        memeEmoji: "🎅🧥",
+        memeTitle: "Drip Check: Ded Moroz",
+        memeCaption: "Red, blue, or white only — green belongs to the yolka!"
+      },
+      {
+        id: 6,
+        category: "Cinema",
+        q: "Which December 31 movie tradition sends a guy to the wrong apartment with the exact same key?",
+        options: [
+          "Carnival Night",
+          "Moscow Does Not Believe in Tears",
+          "The Irony of Fate",
+          "Office Romance"
+        ],
+        correct: 2,
+        notes: [
+          "close, more singing, fewer wrong flats",
+          "wrong holiday, same emotional damage",
+          "",
+          "great vibe, wrong calendar slot"
+        ],
+        memeEmoji: "🔑🏢",
+        memeTitle: "Soviet Architecture Peak Comedy",
+        memeCaption: "Copy-paste buildings + 1 key + banya = accidental romance in Leningrad."
+      },
+      {
+        id: 7,
+        category: "Traditions, Rituals & Superstitions",
+        q: "Why do people traditionally go to the banya (sauna) on December 31?",
+        options: [
+          "To sweat out the guilt",
+          "To test whether their friends can still walk in a straight line",
+          "To wash away the old year and enter the new one clean",
+          "Because central heating wasn't invented until 1994"
+        ],
+        correct: 2,
+        notes: [
+          "",
+          "",
+          "and ideally without accidentally boarding a flight to Leningrad",
+          ""
+        ],
+        memeEmoji: "🧖‍♂️💨",
+        memeTitle: "Clean Body, Chaotic Travel Plans",
+        memeCaption: "Rule #1 of the Dec 31 banya: check your boarding pass before you pass out."
+      },
+      {
+        id: 8,
+        category: "History & Calendar",
+        q: "In the Chinese zodiac cycle, 2027 is the Year of the…",
+        options: [
+          "Fire Horse",
+          "Fire Goat / Sheep",
+          "Metal Capybara",
+          "Water Dragon"
+        ],
+        correct: 1,
+        notes: [
+          "running one year late on caffeine",
+          "a bit of a transgender situation, can’t decide if it’s a goat or a sheep",
+          "unfortunately still pending committee approval",
+          ""
+        ],
+        memeEmoji: "🐐🔥",
+        memeTitle: "2027: Fire Goat / Sheep Energy",
+        memeCaption: "Still waiting on the committee to approve Metal Capybara though."
+      },
+      {
+        id: 9,
+        category: "History & Calendar",
+        q: "Which of these animals is NOT on the 12-year Chinese zodiac calendar?",
+        options: [
+          "Rooster",
+          "Tiger",
+          "Cow",
+          "Pig"
+        ],
+        correct: 2,
+        notes: [
+          "",
+          "",
+          "It's the Ox, not just any cow!",
+          ""
+        ],
+        memeEmoji: "🐂❌",
+        memeTitle: "Technicality Victory!",
+        memeCaption: "The Ox worked hard for that zodiac slot — put some respect on its name."
+      },
+      {
+        id: 10,
+        category: "Folklore & Pop Culture",
+        q: "What is the name of the iconic New Year’s Eve TV broadcast that runs late into the night?",
+        options: [
+          "Keeping up with the Romanovs",
+          "The Masked Tsar",
+          "Goluboy Ogonyok",
+          "Love Island: Siberia"
+        ],
+        correct: 2,
+        notes: [
+          "",
+          "",
+          "\"Little Blue Flame\"",
+          ""
+        ],
+        memeEmoji: "📺✨",
+        memeTitle: "Peak TV Nostalgia",
+        memeCaption: "Confetti, sparkling suits, and the same three pop stars since 1978."
+      },
+      {
+        id: 11,
+        category: "Traditions, Rituals & Superstitions",
+        q: "During Soviet times, what was used to decorate the New Year tree?",
+        options: [
+          "Sourdough ornaments",
+          "Crypto paper wallets",
+          "Paper chains, candies, apples",
+          "Strictly unpopped buckwheat"
+        ],
+        correct: 2,
+        notes: ["", "", "", ""],
+        memeEmoji: "🍬🍎",
+        memeTitle: "Edible Tree Economics",
+        memeCaption: "Half the ornaments mysteriously disappeared by January 2."
+      },
+      {
+        id: 12,
+        category: "Traditions, Rituals & Superstitions",
+        q: "Which of the following is NOT a real New Year superstition?",
+        options: [
+          "Writing a wish on paper, burning it, and drinking the ashes in champagne before midnight",
+          "Keeping a few coins in your pocket so money stays in the house",
+          "Sweeping all crumbs out the front door at 11:59 PM to banish taxes",
+          "Avoiding arguments on January 1 so the year isn't quarrelsome"
+        ],
+        correct: 2,
+        notes: ["", "", "", ""],
+        memeEmoji: "🔥🥂",
+        memeTitle: "Speedrunning Wish Paper",
+        memeCaption: "Yes, people really drink champagne ash in 12 seconds. No, taxes can't be swept away."
+      },
+      {
+        id: 13,
+        category: "Folklore & Pop Culture",
+        q: "What is the actual plot of the classic children’s New Year song \"V lesu rodilas’ yolochka\"?",
+        options: [
+          "A little fir tree waits patiently all year to be picked for Red Square, only to get rejected for having \"bad posture\"",
+          "A charming little fir tree is discovered by a passing lumberjack, who decides to adopt it as a houseplant instead of chopping it down",
+          "Two mischievous hares steal all the forest’s tinsel and frame a grumpy old bear for the holiday heist",
+          "A little fir tree grows so tall it becomes a landmark, and the entire village agrees to celebrate New Year’s outside in the snow"
+        ],
+        correct: 1,
+        notes: ["", "", "", ""],
+        memeEmoji: "🌲🎶",
+        memeTitle: "Wholesome Forest Lore",
+        memeCaption: "Kids sing it in circles every December while dreaming of gift bags."
+      },
+      {
+        id: 14,
+        category: "Cinema",
+        q: "Which of these Soviet classics is NOT a New Year movie?",
+        options: [
+          "The Irony of Fate",
+          "Carnival Night",
+          "Charodei",
+          "Battleship Potemkin"
+        ],
+        correct: 3,
+        notes: [
+          "",
+          "",
+          "\"Wizards\"",
+          "unless your family really commits to historical trauma"
+        ],
+        memeEmoji: "🚢🎞️",
+        memeTitle: "Wrong Vibe For Midnight",
+        memeCaption: "Nothing kills champagne energy faster than silent montage stairs."
+      },
+      {
+        id: 15,
+        category: "History & Calendar",
+        q: "How many times does the New Year \"hit\" (strike midnight) across Russia?",
+        options: [
+          "Once, because time zones are a bourgeois illusion",
+          "Three, for the Father, the Son, and the Holy Spirit",
+          "Seven, matching the number of salads on the table",
+          "Eleven"
+        ],
+        correct: 3,
+        notes: ["", "", "", ""],
+        memeEmoji: "⏰🌍",
+        memeTitle: "11 Time Zones = 11 Toasts",
+        memeCaption: "By the time Kaliningrad hits midnight, Kamchatka is already on breakfast."
+      },
+      {
+        id: 16,
+        category: "Food & Table Lore",
+        q: "What is the golden culinary rule for dicing ingredients in a classic Olivier salad?",
+        options: [
+          "Rustic chunks—like a medieval tavern",
+          "Grate everything into a suspicious beige paste",
+          "Cut everything into uniform, tiny cubes roughly the size of a pea",
+          "Leave the potatoes whole for \"character\""
+        ],
+        correct: 2,
+        notes: ["", "", "", ""],
+        memeEmoji: "🥗🔪",
+        memeTitle: "Pea-Sized Perfection",
+        memeCaption: "Precision cutting powered by 4 hours of watching Soviet comedies."
+      },
+      {
+        id: 17,
+        category: "History & Calendar",
+        q: "Who moved the New Year celebration in Russia to January 1?",
+        options: [
+          "Catherine the Great",
+          "Peter the Great",
+          "Ivan the Terrible",
+          "Leonid Brezhnev"
+        ],
+        correct: 1,
+        notes: ["", "", "", ""],
+        memeEmoji: "👑📅",
+        memeTitle: "Peter Said: New Date, Who Dis?",
+        memeCaption: "In 1699, Peter the Great modernized the calendar and brought in fir trees."
+      },
+      {
+        id: 18,
+        category: "History & Calendar",
+        q: "What was banned in the Soviet Union until 1935 during the aggressive anti-religion campaign?",
+        options: [
+          "Champagne before noon",
+          "The New Year tree and related Christmas/winter tree customs",
+          "Snowmen with carrot noses",
+          "Complaining about the weather"
+        ],
+        correct: 1,
+        notes: [
+          "",
+          "yolka",
+          "",
+          ""
+        ],
+        memeEmoji: "🚫🎄",
+        memeTitle: "The Great Yolka Comeback (1935)",
+        memeCaption: "Returned as a secular New Year tree — and became unstoppable."
+      },
+      {
+        id: 19,
+        category: "Food & Table Lore",
+        q: "Why did mandarins/tangerines become a New Year symbol in Soviet times?",
+        options: [
+          "Scientists proved their peel repels drafty windows",
+          "They were scarce seasonal imports that appeared mostly in winter—especially around New Year—making them feel luxurious",
+          "They were cheaper than turnips in December",
+          "A 1962 decree banned apples from holiday tables"
+        ],
+        correct: 1,
+        notes: ["", "", "", ""],
+        memeEmoji: "🍊✨",
+        memeTitle: "Official Scent of December",
+        memeCaption: "You don't need a calendar — one mandarin peel says it's New Year."
+      },
+      {
+        id: 20,
+        category: "Folklore & Pop Culture",
+        q: "In Nu, pogodi! (\"Wait for It!\"), who actually plays Ded Moroz and Snegurochka during the famous New Year stage show?",
+        options: [
+          "Rabbit and Cheburashka",
+          "Wolf and Rabbit",
+          "Gorbachev and his wife",
+          "Hedgehog and Crow"
+        ],
+        correct: 1,
+        notes: [
+          "Rabbit as Snegurochka, Cheburashka as Ded Moroz",
+          "Wolf as Snegurochka, Rabbit as Ded Moroz",
+          "",
+          "Hedgehog as Ded Moroz, Crow as Snegurochka"
+        ],
+        memeEmoji: "🐺🐰",
+        memeTitle: "Iconic Drag Performance",
+        memeCaption: "Wolf slaying as Snegurochka while singing 'Rasskazhi, Snegurochka, gde byla!'."
+      }
+    ];
+
+    const AVATARS = ["🍊", "🎄", "🥂", "❄️", "⭐", "🧸", "🎅", "🥟", "🎁", "✨", "🦊", "🍾"];
+    const SHAPES = ["▲", "◆", "●", "■"];
+    const LETTERS = ["A", "B", "C", "D"];
+    const OPT_COLORS = ["#e11d48", "#2563eb", "#eab308", "#10b981"];
+    const BASE_POINTS = 1000;
+
+    // =========================================================================
+    // 2. SYNTHESIZED WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      playTone(freq, type = "sine", duration = 0.12, vol = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, this.ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, this.ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(this.ctx.currentTime + delay);
+        osc.stop(this.ctx.currentTime + delay + duration + 0.02);
+      }
+      tap() { this.playTone(520, "triangle", 0.09, 0.15); }
+      tick(urgent = false) { this.playTone(urgent ? 880 : 620, "sine", 0.06, urgent ? 0.12 : 0.06); }
+      join() {
+        this.playTone(523.25, "triangle", 0.1, 0.12, 0);
+        this.playTone(659.25, "triangle", 0.14, 0.12, 0.08);
+      }
+      correct() {
+        this.playTone(523.25, "triangle", 0.14, 0.16, 0);
+        this.playTone(659.25, "triangle", 0.14, 0.16, 0.09);
+        this.playTone(783.99, "triangle", 0.18, 0.16, 0.18);
+        this.playTone(1046.5, "triangle", 0.35, 0.18, 0.27);
+      }
+      wrong() {
+        this.playTone(300, "sawtooth", 0.18, 0.1, 0);
+        this.playTone(230, "sawtooth", 0.28, 0.1, 0.16);
+      }
+      fanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const times = [0, 0.12, 0.24, 0.36, 0.56, 0.7];
+        notes.forEach((n, i) => this.playTone(n, "triangle", 0.28, 0.16, times[i]));
+      }
+    }
+    const sfx = new SoundFX();
+
+    // =========================================================================
+    // 3. FIREBASE & MULTI-TAB LOCAL FALLBACK SYNC ENGINE
+    // =========================================================================
+    const appId = typeof __app_id !== "undefined" ? __app_id : "supersovier-nyq";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let syncMode = "local"; // "cloud" | "local"
+    let bc = null;
+
+    async function initSyncEngine() {
+      const badge = document.getElementById("sync-badge");
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const config = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+          const fbApp = initializeApp(config);
+          auth = getAuth(fbApp);
+          db = getFirestore(fbApp);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+          syncMode = "cloud";
+          if (badge) {
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync`;
+          }
+          return;
+        }
+      } catch (err) {
+        console.warn("Firebase unavailable, switching to BroadcastChannel local multi-tab sync:", err);
+      }
+
+      // Local Multi-Tab Fallback using BroadcastChannel
+      syncMode = "local";
+      if (typeof BroadcastChannel !== "undefined") {
+        bc = new BroadcastChannel("supersovier_nyq_channel");
+      }
+      if (badge) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Local Multi-Tab Sync`;
+      }
+    }
+
+    // Local store for BroadcastChannel fallback
+    const localRooms = {};
+    function broadcastLocal(type, payload) {
+      if (bc) bc.postMessage({ type, payload });
+    }
+
+    // =========================================================================
+    // 4. CONFETTI & SNOW VISUALS
+    // =========================================================================
+    function initGarland() {
+      const g = document.getElementById("garland");
+      const colors = ["#fbbf24", "#ef4444", "#38bdf8", "#10b981", "#f97316", "#ec4899"];
+      const count = Math.max(12, Math.floor(window.innerWidth / 65));
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement("div");
+        bulb.className = "light-bulb";
+        const c = colors[i % colors.length];
+        bulb.style.background = c;
+        bulb.style.boxShadow = `0 0 12px ${c}, 0 0 22px ${c}`;
+        bulb.style.animationDelay = `${(i * 0.18).toFixed(2)}s`;
+        g.appendChild(bulb);
+      }
+    }
+
+    function initSnow() {
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1,
+        s: Math.random() * 0.8 + 0.35,
+        d: Math.random() * 0.6 - 0.3
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          f.x += f.d;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+        }
+        ctx.fill();
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    let confettiParticles = [];
+    let confettiAnimId = null;
+    function launchConfetti(durationMs = 3500) {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#fbbf24", "#ef4444", "#38bdf8", "#10b981", "#f97316", "#e879f9", "#ffffff"];
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.25,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 1.2) * 12,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: durationMs / 16
+        });
+      }
+      if (!confettiAnimId) {
+        const tick = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles = confettiParticles.filter(p => p.life > 0);
+          for (const p of confettiParticles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.rot += p.vrot;
+            p.life--;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(tick);
+          } else {
+            confettiAnimId = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        };
+        tick();
+      }
+    }
+
+    // =========================================================================
+    // 5. MAIN QUIZ APPLICATION CONTROLLER
+    // =========================================================================
+    class QuizApp {
+      constructor() {
+        this.root = document.getElementById("app-root");
+        this.role = null; // "host" | "player" | null
+        this.roomCode = null;
+        this.roomState = null; // { phase, qIndex, questionStartTime, code }
+        this.players = {}; // { [playerId]: { id, name, avatar, score, streak, lastGain, answers: { [qIndex]: { choice, timeMs } } } }
+        this.playerId = "p_" + Math.random().toString(36).slice(2, 9);
+        this.selectedAvatar = AVATARS[0];
+        this.unsubRoom = null;
+        this.unsubPlayers = null;
+        this._autoRevealLock = null;
+
+        // Listen for BroadcastChannel messages (local fallback)
+        if (bc) {
+          bc.onmessage = (ev) => this.handleLocalMessage(ev.data);
+        }
+      }
+
+      toast(msg, ms = 2600) {
+        const box = document.getElementById("toast-box");
+        const content = document.getElementById("toast-content");
+        content.textContent = msg;
+        box.style.opacity = "1";
+        box.style.transform = "translate(-50%, 0)";
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+          box.style.opacity = "0";
+          box.style.transform = "translate(-50%, 10px)";
+        }, ms);
+      }
+
+      toggleSound() {
+        sfx.enabled = !sfx.enabled;
+        document.getElementById("sound-icon").textContent = sfx.enabled ? "🔊" : "🔇";
+        document.getElementById("sound-label").textContent = sfx.enabled ? "Sound On" : "Muted";
+        if (sfx.enabled) sfx.tap();
+      }
+
+      cleanupListeners() {
+        if (this.unsubRoom) { this.unsubRoom(); this.unsubRoom = null; }
+        if (this.unsubPlayers) { this.unsubPlayers(); this.unsubPlayers = null; }
+      }
+
+      goHome() {
+        sfx.tap();
+        this.cleanupListeners();
+        this.role = null;
+        this.roomCode = null;
+        this.roomState = null;
+        this.players = {};
+        this.renderLanding();
+      }
+
+      // ---- ROOM & PLAYER SYNC HELPERS ----
+      async writeRoomState(state) {
+        this.roomState = state;
+        if (syncMode === "cloud" && db && currentUser) {
+          const ref = doc(db, "artifacts", appId, "public", "data", "rooms", this.roomCode);
+          await setDoc(ref, state);
+        } else {
+          localRooms[this.roomCode] = { state, players: this.players };
+          broadcastLocal("ROOM_UPDATE", { roomCode: this.roomCode, state });
+          this.render();
+        }
+      }
+
+      async writePlayer(player) {
+        this.players[player.id] = player;
+        if (syncMode === "cloud" && db && currentUser) {
+          const ref = doc(db, "artifacts", appId, "public", "data", "players", `${this.roomCode}_${player.id}`);
+          await setDoc(ref, { ...player, roomCode: this.roomCode });
+        } else {
+          broadcastLocal("PLAYER_UPDATE", { roomCode: this.roomCode, player });
+          this.render();
+        }
+      }
+
+      subscribeToRoom(code) {
+        this.roomCode = code;
+        if (syncMode === "cloud" && db && currentUser) {
+          const roomRef = doc(db, "artifacts", appId, "public", "data", "rooms", code);
+          this.unsubRoom = onSnapshot(roomRef, (snap) => {
+            if (snap.exists()) {
+              const prevPhase = this.roomState?.phase;
+              this.roomState = snap.data();
+              this.onPhaseChanged(prevPhase, this.roomState.phase);
+              this.render();
+            }
+          }, (err) => console.error("Room snapshot error:", err));
+
+          const playersCol = collection(db, "artifacts", appId, "public", "data", "players");
+          this.unsubPlayers = onSnapshot(playersCol, (snap) => {
+            const next = {};
+            snap.forEach((d) => {
+              const data = d.data();
+              if (data.roomCode === code) {
+                next[data.id] = data;
+              }
+            });
+            const prevCount = Object.keys(this.players).length;
+            this.players = next;
+            if (Object.keys(this.players).length > prevCount && this.role === "host") {
+              sfx.join();
+            }
+            this.render();
+          }, (err) => console.error("Players snapshot error:", err));
+        } else {
+          // Local multi-tab sync
+          broadcastLocal("REQUEST_STATE", { roomCode: code });
+        }
+      }
+
+      handleLocalMessage(msg) {
+        if (!msg || !msg.payload) return;
+        const { type, payload } = msg;
+        if (payload.roomCode !== this.roomCode) return;
+
+        if (type === "ROOM_UPDATE") {
+          const prevPhase = this.roomState?.phase;
+          this.roomState = payload.state;
+          this.onPhaseChanged(prevPhase, this.roomState.phase);
+          this.render();
+        } else if (type === "PLAYER_UPDATE") {
+          const isNew = !this.players[payload.player.id];
+          this.players[payload.player.id] = payload.player;
+          if (isNew && this.role === "host") sfx.join();
+          this.render();
+        } else if (type === "REQUEST_STATE" && this.role === "host" && this.roomState) {
+          broadcastLocal("ROOM_UPDATE", { roomCode: this.roomCode, state: this.roomState });
+          Object.values(this.players).forEach((p) => {
+            broadcastLocal("PLAYER_UPDATE", { roomCode: this.roomCode, player: p });
+          });
+        }
+      }
+
+      onPhaseChanged(prevPhase, nextPhase) {
+        if (nextPhase === "question" && prevPhase !== "question") {
+          this._autoRevealLock = null;
+        }
+        if (nextPhase === "reveal" && prevPhase !== "reveal") {
+          sfx.correct();
+        }
+        if (nextPhase === "podium" && prevPhase !== "podium") {
+          sfx.fanfare();
+          launchConfetti(4500);
+        }
+      }
+
+      checkAutoReveal() {
+        if (this.role !== "host" || this.roomState?.phase !== "question") return;
+        const qIndex = this.roomState.qIndex;
+        const lockKey = `${this.roomCode}_${qIndex}`;
+        if (this._autoRevealLock === lockKey) return;
+
+        const playerList = Object.values(this.players);
+        if (playerList.length === 0) return;
+
+        const allAnswered = playerList.every(p => p.answers?.[qIndex] !== undefined);
+        if (allAnswered) {
+          this._autoRevealLock = lockKey;
+          setTimeout(() => {
+            if (this.role === "host" && this.roomState?.phase === "question" && this.roomState?.qIndex === qIndex) {
+              this.revealAnswer();
+            }
+          }, 450);
+        }
+      }
+
+      // ---- HOST ACTIONS ----
+      async startHostFlow() {
+        sfx.tap();
+        this.role = "host";
+        this.players = {};
+        const code = String(Math.floor(1000 + Math.random() * 9000));
+        this.subscribeToRoom(code);
+        await this.writeRoomState({
+          code,
+          phase: "lobby",
+          qIndex: 0,
+          questionStartTime: null
+        });
+        this.render();
+      }
+
+      addDemoBot() {
+        sfx.join();
+        const botNames = ["Sasha", "Misha", "Katya", "Vova", "Anya", "Dima", "Olya", "Kolya"];
+        const used = new Set(Object.values(this.players).map(p => p.name));
+        const name = botNames.find(n => !used.has(n)) || `Guest${Math.floor(Math.random() * 99)}`;
+        const bot = {
+          id: "bot_" + Math.random().toString(36).slice(2, 7),
+          name,
+          avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
+          score: 0,
+          streak: 0,
+          lastGain: 0,
+          isBot: true,
+          answers: {}
+        };
+        this.writePlayer(bot);
+        this.toast(`${bot.avatar} ${bot.name} (Bot) joined the party!`);
+      }
+
+      async startQuiz() {
+        if (Object.keys(this.players).length === 0) {
+          this.toast("Add at least 1 player (or Demo Bot) first!");
+          return;
+        }
+        sfx.tap();
+        this._autoRevealLock = null;
+        await this.writeRoomState({
+          code: this.roomCode,
+          phase: "question",
+          qIndex: 0,
+          questionStartTime: Date.now()
+        });
+        this.scheduleBotAnswers(0);
+      }
+
+      scheduleBotAnswers(qIndex) {
+        const q = QUESTIONS[qIndex];
+        Object.values(this.players).forEach((p) => {
+          if (!p.isBot) return;
+          const delay = 2000 + Math.random() * 9000;
+          setTimeout(() => {
+            if (this.roomState?.phase !== "question" || this.roomState?.qIndex !== qIndex) return;
+            const pickCorrect = Math.random() < 0.65;
+            const choice = pickCorrect ? q.correct : Math.floor(Math.random() * 4);
+            this.submitAnswerForPlayer(p.id, qIndex, choice, delay);
+          }, delay);
+        });
+      }
+
+      async revealAnswer() {
+        sfx.correct();
+        const qIndex = this.roomState.qIndex;
+        const q = QUESTIONS[qIndex];
+
+        // Award flat base score for every correct answer (no speed-bonus countdown)
+        for (const p of Object.values(this.players)) {
+          const ans = p.answers?.[qIndex];
+          if (ans && ans.choice === q.correct) {
+            p.score = (p.score || 0) + BASE_POINTS;
+            p.streak = (p.streak || 0) + 1;
+            p.lastGain = BASE_POINTS;
+          } else {
+            p.streak = 0;
+            p.lastGain = 0;
+          }
+          await this.writePlayer(p);
+        }
+
+        await this.writeRoomState({
+          ...this.roomState,
+          phase: "reveal"
+        });
+      }
+
+      async showLeaderboard() {
+        sfx.tap();
+        await this.writeRoomState({
+          ...this.roomState,
+          phase: "leaderboard"
+        });
+      }
+
+      async nextQuestion() {
+        sfx.tap();
+        const nextIdx = this.roomState.qIndex + 1;
+        if (nextIdx >= QUESTIONS.length) {
+          sfx.fanfare();
+          launchConfetti(5000);
+          await this.writeRoomState({
+            ...this.roomState,
+            phase: "podium"
+          });
+          return;
+        }
+        this._autoRevealLock = null;
+        await this.writeRoomState({
+          code: this.roomCode,
+          phase: "question",
+          qIndex: nextIdx,
+          questionStartTime: Date.now()
+        });
+        this.scheduleBotAnswers(nextIdx);
+      }
+
+      async playAgain() {
+        sfx.tap();
+        for (const p of Object.values(this.players)) {
+          p.score = 0;
+          p.streak = 0;
+          p.lastGain = 0;
+          p.answers = {};
+          await this.writePlayer(p);
+        }
+        await this.writeRoomState({
+          code: this.roomCode,
+          phase: "lobby",
+          qIndex: 0,
+          questionStartTime: null
+        });
+      }
+
+      // ---- PLAYER ACTIONS ----
+      startPlayerFlow() {
+        sfx.tap();
+        this.role = "player";
+        this.renderPlayerJoin();
+      }
+
+      selectAvatar(emoji) {
+        sfx.tap();
+        this.selectedAvatar = emoji;
+        document.querySelectorAll(".avatar-pick").forEach(btn => {
+          btn.classList.toggle("ring-4", btn.dataset.emoji === emoji);
+          btn.classList.toggle("ring-amber-400", btn.dataset.emoji === emoji);
+          btn.classList.toggle("bg-white/25", btn.dataset.emoji === emoji);
+        });
+      }
+
+      async joinGameSubmit(e) {
+        e.preventDefault();
+        const code = (document.getElementById("join-code").value || "").trim();
+        const name = (document.getElementById("join-name").value || "").trim();
+        if (!/^\d{4}$/.test(code)) {
+          this.toast("Enter a valid 4-digit Room Code!");
+          return;
+        }
+        if (!name) {
+          this.toast("Please enter your nickname!");
+          return;
+        }
+        sfx.join();
+        this.subscribeToRoom(code);
+        const me = {
+          id: this.playerId,
+          name: name.slice(0, 18),
+          avatar: this.selectedAvatar,
+          score: 0,
+          streak: 0,
+          lastGain: 0,
+          isBot: false,
+          answers: {}
+        };
+        if (!this.roomState) {
+          this.roomState = { code, phase: "lobby", qIndex: 0 };
+        }
+        await this.writePlayer(me);
+        this.render();
+      }
+
+      async submitAnswerForPlayer(pid, qIndex, choice, timeMs) {
+        const p = this.players[pid];
+        if (!p) return;
+        p.answers = p.answers || {};
+        if (p.answers[qIndex] !== undefined) return;
+        p.answers[qIndex] = { choice, timeMs };
+        await this.writePlayer(p);
+        this.checkAutoReveal();
+      }
+
+      async playerTapOption(choice) {
+        const qIndex = this.roomState?.qIndex;
+        const me = this.players[this.playerId];
+        if (!me || me.answers?.[qIndex] !== undefined) return;
+        sfx.tap();
+        const elapsed = Date.now() - (this.roomState.questionStartTime || Date.now());
+        await this.submitAnswerForPlayer(this.playerId, qIndex, choice, elapsed);
+        this.render();
+      }
+
+      // =========================================================================
+      // 6. RENDERING VIEWS
+      // =========================================================================
+      render() {
+        if (!this.role) return this.renderLanding();
+        if (this.role === "host") {
+          const phase = this.roomState?.phase || "lobby";
+          if (phase === "lobby") return this.renderHostLobby();
+          if (phase === "question") return this.renderHostQuestion();
+          if (phase === "reveal") return this.renderHostReveal();
+          if (phase === "leaderboard" || phase === "podium") return this.renderHostPodium();
+        } else {
+          if (!this.roomCode) return this.renderPlayerJoin();
+          const phase = this.roomState?.phase || "lobby";
+          if (phase === "lobby") return this.renderPlayerLobby();
+          if (phase === "question") return this.renderPlayerQuestion();
+          if (phase === "reveal") return this.renderPlayerResult();
+          if (phase === "leaderboard" || phase === "podium") return this.renderHostPodium();
+        }
+      }
+
+      renderLanding() {
+        this.root.innerHTML = `
+          <div class="w-full max-w-2xl text-center animate-pop py-6">
+            <div class="flex justify-center items-center gap-4 text-5xl sm:text-6xl mb-4">
+              <span class="animate-float">🍊</span>
+              <span class="animate-float-delayed">🥂</span>
+              <span class="animate-float">🎄</span>
+              <span class="animate-float-delayed">⭐</span>
+            </div>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl leading-tight mb-3 bg-gradient-to-r from-amber-300 via-yellow-100 to-orange-400 bg-clip-text text-transparent drop-shadow-lg">
+              SuperSovier<br/>NewYearQuiz
+            </h1>
+            <p class="text-sky-200 text-base sm:text-xl font-semibold max-w-lg mx-auto mb-10">
+              The ultimate real-time multiplayer New Year trivia party — complete with memes, Olivier salad rules, and 11 midnight toasts!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <button onclick="app.startHostFlow()" class="btn-3d btn-gold px-8 py-5 rounded-3xl font-display font-bold text-xl sm:text-2xl flex items-center justify-center gap-3 w-full sm:w-auto">
+                <span>📺</span> Host a Game
+              </button>
+              <button onclick="app.startPlayerFlow()" class="btn-3d btn-cyan px-8 py-5 rounded-3xl font-display font-bold text-xl sm:text-2xl flex items-center justify-center gap-3 w-full sm:w-auto">
+                <span>📱</span> Join a Game
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      renderHostLobby() {
+        const list = Object.values(this.players);
+        this.root.innerHTML = `
+          <div class="w-full max-w-4xl text-center animate-pop">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 mb-6">
+              <p class="text-sky-300 uppercase tracking-widest text-xs sm:text-sm font-black mb-1">Join at this page with Room Code</p>
+              <div class="font-display font-bold text-6xl sm:text-8xl tracking-widest text-amber-300 drop-shadow-md my-2">
+                ${this.roomCode}
+              </div>
+              <p class="text-white/80 text-sm sm:text-base font-semibold">
+                Open another tab or device, tap <strong>Join a Game</strong>, and enter <strong>${this.roomCode}</strong>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="font-display text-2xl font-bold text-white">
+                Joined Players <span class="px-3 py-0.5 rounded-full bg-amber-400 text-slate-900 text-lg ml-1">${list.length}</span>
+              </h2>
+              <div class="flex gap-3">
+                <button onclick="app.addDemoBot()" class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 font-bold text-sm transition">
+                  + Add Demo Bot
+                </button>
+                <button onclick="app.startQuiz()" class="btn-3d btn-gold px-6 py-2.5 rounded-2xl font-display font-bold text-lg">
+                  Start Quiz 🚀
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 min-h-[180px] flex flex-wrap gap-3 justify-center items-center">
+              ${list.length === 0 ? `
+                <div class="text-white/50 font-bold text-lg py-6">
+                  Waiting for players to join the New Year party... 🥂
+                </div>
+              ` : list.map(p => `
+                <div class="animate-pop px-4 py-2.5 rounded-2xl bg-white/15 border border-white/25 flex items-center gap-2.5 shadow-lg">
+                  <span class="text-2xl">${p.avatar}</span>
+                  <span class="font-display font-bold text-lg text-white">${p.name}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      renderHostQuestion() {
+        const qIndex = this.roomState.qIndex;
+        const q = QUESTIONS[qIndex];
+        const totalPlayers = Object.keys(this.players).length;
+        const answeredCount = Object.values(this.players).filter(p => p.answers?.[qIndex] !== undefined).length;
+
+        this.root.innerHTML = `
+          <div class="w-full max-w-5xl animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-900 font-black text-xs sm:text-sm">
+                  Q${qIndex + 1} / ${QUESTIONS.length}
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-sky-200 font-bold text-xs sm:text-sm">
+                  ${q.category}
+                </span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm">
+                  ${answeredCount} / ${totalPlayers} answered
+                </span>
+                <button onclick="app.revealAnswer()" class="btn-3d btn-gold px-4 py-1.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition">
+                  Reveal Answer 👁️
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center mb-6">
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-white leading-snug">
+                ${q.q}
+              </h2>
+            </div>
+
+            <!-- 4 Kahoot-style Answer Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${q.options.map((opt, idx) => `
+                <div class="opt-${idx} rounded-3xl p-5 sm:p-6 flex items-center gap-4 text-left shadow-xl">
+                  <div class="w-12 h-12 rounded-2xl bg-black/20 flex items-center justify-center text-2xl font-black shrink-0">
+                    ${SHAPES[idx]}
+                  </div>
+                  <div class="font-display font-bold text-lg sm:text-xl leading-snug">
+                    <span class="opacity-75 mr-1">${LETTERS[idx]}:</span> ${opt}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      renderHostReveal() {
+        const qIndex = this.roomState.qIndex;
+        const q = QUESTIONS[qIndex];
+        const counts = [0, 0, 0, 0];
+        Object.values(this.players).forEach(p => {
+          const c = p.answers?.[qIndex]?.choice;
+          if (c !== undefined && counts[c] !== undefined) counts[c]++;
+        });
+        const maxCount = Math.max(1, ...counts);
+        const isLast = qIndex + 1 >= QUESTIONS.length;
+
+        // Gather all non-empty parenthetical notes for this question
+        const revealNotes = q.options.map((opt, i) => ({
+          letter: LETTERS[i],
+          opt,
+          note: q.notes?.[i] || "",
+          isCorrect: i === q.correct
+        })).filter(item => item.note);
+
+        this.root.innerHTML = `
+          <div class="w-full max-w-5xl animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="px-3.5 py-1.5 rounded-full bg-emerald-400 text-slate-900 font-black text-xs sm:text-sm">
+                ANSWER REVEAL • Q${qIndex + 1} / ${QUESTIONS.length}
+              </span>
+              <button onclick="app.nextQuestion()" class="btn-3d btn-gold px-6 py-2.5 rounded-2xl font-display font-bold text-lg">
+                ${isLast ? "Final Results & Stats 🎉" : "Next Question ➡️"}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+              <!-- Meme Illustration Card -->
+              <div class="meme-card rounded-3xl p-6 text-center flex flex-col items-center justify-center">
+                <div class="text-6xl mb-3 animate-float">${q.memeEmoji}</div>
+                <div class="font-display font-bold text-xl text-amber-300 mb-2">${q.memeTitle}</div>
+                <p class="text-sky-100 text-sm font-semibold italic leading-relaxed">"${q.memeCaption}"</p>
+              </div>
+
+              <!-- Vote Distribution Bar Chart -->
+              <div class="glass-card rounded-3xl p-6 lg:col-span-2 flex flex-col justify-between">
+                <h3 class="font-display font-bold text-xl text-white mb-4">Correct Answer: <span class="text-emerald-300">${LETTERS[q.correct]} — ${q.options[q.correct]}</span></h3>
+                <div class="grid grid-cols-4 gap-3 items-end h-36 mb-2">
+                  ${counts.map((cnt, i) => `
+                    <div class="flex flex-col items-center h-full justify-end">
+                      <span class="font-display font-bold text-lg mb-1 ${i === q.correct ? 'text-emerald-300' : 'text-white/70'}">${cnt}</span>
+                      <div class="w-full rounded-t-xl transition-all duration-700 ${i === q.correct ? 'ring-4 ring-emerald-300' : 'opacity-65'}" style="height: ${Math.max(12, (cnt / maxCount) * 100)}%; background: ${OPT_COLORS[i]}"></div>
+                      <div class="mt-2 font-black text-sm flex items-center gap-1">
+                        ${SHAPES[i]} ${LETTERS[i]} ${i === q.correct ? '✅' : ''}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Revealed Funny Parenthetical Notes Box -->
+            ${(revealNotes.length > 0 || q.extraNote) ? `
+              <div class="glass-card rounded-3xl p-5 sm:p-6 border-amber-400/50">
+                <div class="font-display font-bold text-amber-300 text-lg mb-3 flex items-center gap-2">
+                  <span>😂</span> Behind-the-Scenes Option Notes
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${revealNotes.map(n => `
+                    <div class="p-3 rounded-2xl bg-white/10 border ${n.isCorrect ? 'border-emerald-400' : 'border-white/15'} text-sm">
+                      <span class="font-black text-amber-300">${n.letter}) ${n.opt}</span>
+                      <span class="text-sky-200 italic"> (${n.note})</span>
+                    </div>
+                  `).join("")}
+                </div>
+                ${q.extraNote ? `<p class="mt-3 text-emerald-300 font-bold text-sm">💡 ${q.extraNote}</p>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      renderHostLeaderboard() {
+        const sorted = Object.values(this.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+        const maxScore = Math.max(100, sorted[0]?.score || 100);
+        const isLast = this.roomState.qIndex + 1 >= QUESTIONS.length;
+
+        this.root.innerHTML = `
+          <div class="w-full max-w-3xl animate-pop">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-amber-300">🏆 Leaderboard</h2>
+              <button onclick="app.nextQuestion()" class="btn-3d btn-gold px-6 py-3 rounded-2xl font-display font-bold text-lg">
+                ${isLast ? "Final Podium 🎉" : "Next Question ➡️"}
+              </button>
+            </div>
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+              ${sorted.slice(0, 10).map((p, i) => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/15">
+                  <div class="w-9 h-9 rounded-full flex items-center justify-center font-display font-bold text-lg ${i === 0 ? 'bg-amber-400 text-slate-900' : i === 1 ? 'bg-slate-300 text-slate-900' : i === 2 ? 'bg-orange-400 text-slate-900' : 'bg-white/15 text-white'}">
+                    ${i + 1}
+                  </div>
+                  <span class="text-2xl">${p.avatar}</span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-display font-bold text-lg truncate">${p.name} ${p.streak >= 2 ? `<span class="text-orange-400 text-sm">🔥${p.streak}</span>` : ""}</span>
+                      <span class="font-display font-bold text-amber-300">${p.score || 0} <span class="text-xs text-emerald-300">${p.lastGain > 0 ? `+${p.lastGain}` : ""}</span></span>
+                    </div>
+                    <div class="w-full h-2.5 bg-black/30 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-sky-400 to-amber-300 rounded-full transition-all duration-700" style="width: ${Math.max(4, ((p.score || 0) / maxScore) * 100)}%"></div>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      renderHostPodium() {
+        const sorted = Object.values(this.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+        const p1 = sorted[0], p2 = sorted[1], p3 = sorted[2];
+        const totalPlayers = sorted.length;
+        const totalAnswers = sorted.reduce((sum, p) => sum + Object.keys(p.answers || {}).length, 0);
+        const totalCorrect = sorted.reduce((sum, p) => {
+          const ansMap = p.answers || {};
+          return sum + Object.entries(ansMap).filter(([idx, a]) => a?.choice === QUESTIONS[Number(idx)]?.correct).length;
+        }, 0);
+        const accuracy = totalAnswers > 0 ? Math.round((totalCorrect / totalAnswers) * 100) : 0;
+        const bestStreak = sorted.reduce((max, p) => Math.max(max, p.streak || 0), 0);
+
+        this.root.innerHTML = `
+          <div class="w-full max-w-4xl text-center animate-pop">
+            <h1 class="font-display font-bold text-4xl sm:text-6xl text-amber-300 mb-2">🎉 Happy New Year! 🎉</h1>
+            <p class="text-sky-200 font-bold text-lg mb-6">Final Leaderboard & Quiz Stats — SuperSovierNewYearQuiz</p>
+
+            <div class="grid grid-cols-3 gap-3 mb-7">
+              <div class="glass-card rounded-2xl p-4">
+                <div class="text-xs uppercase tracking-wider text-sky-300 font-black">Players</div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">${totalPlayers}</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4">
+                <div class="text-xs uppercase tracking-wider text-emerald-300 font-black">Accuracy</div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-emerald-300 mt-1">${accuracy}%</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4">
+                <div class="text-xs uppercase tracking-wider text-amber-300 font-black">Top Streak</div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-amber-300 mt-1">🔥 ${bestStreak}</div>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-center gap-3 sm:gap-6 h-64 sm:h-72 mb-8">
+              ${p2 ? `
+                <div class="w-28 sm:w-36 flex flex-col items-center">
+                  <div class="text-4xl mb-1">${p2.avatar}</div>
+                  <div class="font-display font-bold text-sm sm:text-base truncate w-full">${p2.name}</div>
+                  <div class="text-xs font-bold text-slate-300 mb-2">${p2.score} pts</div>
+                  <div class="w-full h-32 sm:h-36 rounded-t-3xl bg-gradient-to-b from-slate-300 to-slate-500 flex items-center justify-center font-display font-bold text-4xl text-slate-900 shadow-xl">2</div>
+                </div>
+              ` : ""}
+              ${p1 ? `
+                <div class="w-32 sm:w-44 flex flex-col items-center">
+                  <div class="text-3xl mb-1 animate-bounce">👑</div>
+                  <div class="text-5xl mb-1">${p1.avatar}</div>
+                  <div class="font-display font-bold text-base sm:text-xl text-amber-300 truncate w-full">${p1.name}</div>
+                  <div class="text-sm font-black text-amber-200 mb-2">${p1.score} pts</div>
+                  <div class="w-full h-44 sm:h-52 rounded-t-3xl bg-gradient-to-b from-amber-300 to-orange-500 flex items-center justify-center font-display font-bold text-5xl text-slate-900 shadow-2xl">1</div>
+                </div>
+              ` : ""}
+              ${p3 ? `
+                <div class="w-28 sm:w-36 flex flex-col items-center">
+                  <div class="text-4xl mb-1">${p3.avatar}</div>
+                  <div class="font-display font-bold text-sm sm:text-base truncate w-full">${p3.name}</div>
+                  <div class="text-xs font-bold text-orange-200 mb-2">${p3.score} pts</div>
+                  <div class="w-full h-24 sm:h-28 rounded-t-3xl bg-gradient-to-b from-orange-400 to-amber-700 flex items-center justify-center font-display font-bold text-4xl text-white shadow-xl">3</div>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 sm:p-6 mb-8 text-left space-y-2.5">
+              <div class="font-display font-bold text-xl text-amber-300 mb-2">Final Leaderboard & Player Stats</div>
+              ${sorted.map((p, i) => {
+                const ansMap = p.answers || {};
+                const answered = Object.keys(ansMap).length;
+                const correctCount = Object.entries(ansMap).filter(([idx, a]) => a?.choice === QUESTIONS[Number(idx)]?.correct).length;
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/10 border border-white/15">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-8 h-8 rounded-full flex items-center justify-center font-display font-bold text-sm ${i === 0 ? 'bg-amber-400 text-slate-900' : i === 1 ? 'bg-slate-300 text-slate-900' : i === 2 ? 'bg-orange-400 text-slate-900' : 'bg-white/15 text-white'}">${i + 1}</div>
+                      <span class="text-2xl">${p.avatar}</span>
+                      <div class="truncate">
+                        <div class="font-display font-bold text-base truncate">${p.name}</div>
+                        <div class="text-xs text-sky-200 font-semibold">${correctCount}/${answered || QUESTIONS.length} correct • Streak ${p.streak || 0}</div>
+                      </div>
+                    </div>
+                    <div class="font-display font-bold text-amber-300 text-lg shrink-0">${p.score || 0} pts</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            ${this.role === "host" ? `
+              <button onclick="app.playAgain()" class="btn-3d btn-gold px-8 py-4 rounded-3xl font-display font-bold text-xl">
+                Play Again 🔄
+              </button>
+            ` : `
+              <button onclick="app.goHome()" class="btn-3d btn-cyan px-8 py-4 rounded-3xl font-display font-bold text-xl">
+                Back to Home
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      // ---- PLAYER SCREENS ----
+      renderPlayerJoin() {
+        this.root.innerHTML = `
+          <form onsubmit="app.joinGameSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-md animate-pop">
+            <h2 class="font-display font-bold text-3xl text-center text-amber-300 mb-5">Join the Party! 🥂</h2>
+            <label class="block text-xs font-black uppercase tracking-wider text-sky-200 mb-1">4-Digit Room Code</label>
+            <input id="join-code" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2027" required
+              class="w-full mb-4 px-4 py-3.5 rounded-2xl bg-slate-900/70 border-2 border-white/20 focus:border-amber-400 outline-none text-center font-display font-bold text-3xl tracking-widest text-white" />
+
+            <label class="block text-xs font-black uppercase tracking-wider text-sky-200 mb-1">Your Nickname</label>
+            <input id="join-name" type="text" maxlength="18" placeholder="Your festive name" required
+              class="w-full mb-4 px-4 py-3.5 rounded-2xl bg-slate-900/70 border-2 border-white/20 focus:border-amber-400 outline-none text-center font-bold text-xl text-white" />
+
+            <label class="block text-xs font-black uppercase tracking-wider text-sky-200 mb-2">Pick Your Avatar</label>
+            <div class="grid grid-cols-6 gap-2 mb-6">
+              ${AVATARS.map(em => `
+                <button type="button" data-emoji="${em}" onclick="app.selectAvatar('${em}')"
+                  class="avatar-pick text-2xl p-2 rounded-xl bg-white/10 hover:bg-white/20 transition ${em === this.selectedAvatar ? 'ring-4 ring-amber-400 bg-white/25' : ''}">
+                  ${em}
+                </button>
+              `).join("")}
+            </div>
+
+            <button type="submit" class="btn-3d btn-gold w-full py-4 rounded-2xl font-display font-bold text-xl">
+              Join the Party! 🚀
+            </button>
+          </form>
+        `;
+      }
+
+      renderPlayerLobby() {
+        const me = this.players[this.playerId] || { name: "Player", avatar: this.selectedAvatar };
+        this.root.innerHTML = `
+          <div class="glass-card rounded-3xl p-8 w-full max-w-md text-center animate-pop">
+            <div class="text-6xl mb-3 animate-float">${me.avatar}</div>
+            <h2 class="font-display font-bold text-3xl text-amber-300 mb-2">You're in, ${me.name}!</h2>
+            <p class="text-sky-200 font-semibold text-lg mb-4">Room <strong class="text-white">${this.roomCode}</strong></p>
+            <div class="px-4 py-3 rounded-2xl bg-white/10 text-sm font-bold text-white/80 animate-pulse">
+              Watch the host screen for the countdown... 🎄
+            </div>
+          </div>
+        `;
+      }
+
+      renderPlayerQuestion() {
+        const qIndex = this.roomState.qIndex;
+        const me = this.players[this.playerId];
+        const answered = me?.answers?.[qIndex] !== undefined;
+
+        if (answered) {
+          this.root.innerHTML = `
+            <div class="glass-card rounded-3xl p-8 w-full max-w-md text-center animate-pop">
+              <div class="text-6xl mb-4 animate-bounce">🔒</div>
+              <h2 class="font-display font-bold text-3xl text-amber-300 mb-2">Answer Locked!</h2>
+              <p class="text-sky-200 font-semibold">Fingers crossed... waiting for reveal! 🥂</p>
+            </div>
+          `;
+          return;
+        }
+
+        this.root.innerHTML = `
+          <div class="w-full max-w-md animate-pop">
+            <div class="text-center mb-4">
+              <span class="px-4 py-1.5 rounded-full bg-amber-400 text-slate-900 font-black text-sm">
+                Q${qIndex + 1} / ${QUESTIONS.length} • Tap Fast!
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              ${SHAPES.map((shape, idx) => `
+                <button onclick="app.playerTapOption(${idx})"
+                  class="opt-btn opt-${idx} rounded-3xl h-36 sm:h-44 flex flex-col items-center justify-center gap-2 font-display font-bold text-4xl shadow-xl">
+                  <span>${shape}</span>
+                  <span class="text-xl opacity-90">${LETTERS[idx]}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      renderPlayerResult() {
+        const qIndex = this.roomState.qIndex;
+        const q = QUESTIONS[qIndex];
+        const me = this.players[this.playerId];
+        const sorted = Object.values(this.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+        const rank = sorted.findIndex(p => p.id === this.playerId) + 1;
+        const isCorrect = me?.answers?.[qIndex]?.choice === q.correct;
+
+        this.root.innerHTML = `
+          <div class="glass-card rounded-3xl p-8 w-full max-w-md text-center animate-pop border-4 ${isCorrect ? 'border-emerald-400' : 'border-rose-500'}">
+            <div class="text-7xl mb-3">${isCorrect ? "🎉" : "😅"}</div>
+            <h2 class="font-display font-bold text-3xl mb-1 ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+              ${isCorrect ? `CORRECT! +${me?.lastGain || 0} pts 🔥` : "Oops! Better luck next round"}
+            </h2>
+            <p class="text-sky-100 text-sm font-semibold mb-5">Correct: <strong>${LETTERS[q.correct]} — ${q.options[q.correct]}</strong></p>
+            <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 font-display font-bold text-lg text-amber-300">
+              <span>Rank #${rank || 1}</span>
+              <span class="text-white/40">•</span>
+              <span>${me?.score || 0} pts</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Boot application
+    window.app = new QuizApp();
+    window.addEventListener("load", async () => {
+      initGarland();
+      initSnow();
+      await initSyncEngine();
+      window.app.renderLanding();
+    });
+  </script>
+</body>
+</html>
