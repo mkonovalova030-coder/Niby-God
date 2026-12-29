@@ -1646,7 +1646,25 @@
         `;
       }
     }
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+  window.initSyncEngine = async function () {
+    if (!window.firebase) return;
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9__E-mDXYTQgPgsxOi525rTmBcqd3CtM",
+      authDomain: "novy-god.firebaseapp.com",
+      projectId: "novy-god",
+      storageBucket: "novy-god.firebasestorage.app",
+      messagingSenderId: "161642904555",
+      appId: "1:161642904555:web:f00d35d8a784097df637ae"
+    };
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    window.db = firebase.firestore();
+  };
+</script>
     // Boot application
     window.app = new QuizApp();
     window.addEventListener("load", async () => {
